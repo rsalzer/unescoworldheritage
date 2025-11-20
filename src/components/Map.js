@@ -220,7 +220,7 @@ export default function Map({ sites }) {
                         </div>
                     )}
 
-                    <h2 className={styles.title}>{selectedSite.name}</h2>
+                    <h2 className={styles.title} dangerouslySetInnerHTML={{ __html: selectedSite.name }} />
                     <div className={styles.meta}>
                         <span className={styles.badge}>{selectedSite.category}</span>
                         <span className={styles.date}>{selectedSite.date}</span>
