@@ -66,9 +66,17 @@ export default function Map({ sites }) {
             {selectedSite && (
                 <div className={styles.popup}>
                     <button className={styles.closeBtn} onClick={() => setSelectedSite(null)}>×</button>
-                    {selectedSite.image && (
+
+                    {selectedSite.images && selectedSite.images.length > 0 ? (
+                        <div className={styles.gallery}>
+                            {selectedSite.images.slice(0, 5).map((img, index) => (
+                                <img key={index} src={img} alt={`${selectedSite.name} ${index + 1}`} className={styles.galleryImage} />
+                            ))}
+                        </div>
+                    ) : selectedSite.image ? (
                         <img src={selectedSite.image} alt={selectedSite.name} className={styles.image} />
-                    )}
+                    ) : null}
+
                     <h2 className={styles.title}>{selectedSite.name}</h2>
                     <div className={styles.meta}>
                         <span className={styles.badge}>{selectedSite.category}</span>

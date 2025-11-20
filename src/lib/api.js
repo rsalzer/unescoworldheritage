@@ -16,6 +16,7 @@ export async function getSites() {
       category: record.category,
       date: record.date_inscribed,
       image: record.main_image_url?.url,
+      images: record.images_urls ? record.images_urls.split(', ') : [],
       coordinates: record.coordinates
     })).filter(site => site.coordinates); // Ensure coordinates exist
   } catch (error) {
