@@ -202,30 +202,32 @@ export default function Map({ sites }) {
                 <div className={styles.popup}>
                     <button className={styles.closeBtn} onClick={() => setSelectedSite(null)}>×</button>
 
-                    {selectedSite.mainImage && (
-                        <img src={selectedSite.mainImage} alt={selectedSite.name} className={styles.mainImage} />
-                    )}
+                    <div className={styles.popupContent}>
+                        {selectedSite.mainImage && (
+                            <img src={selectedSite.mainImage} alt={selectedSite.name} className={styles.mainImage} />
+                        )}
 
-                    {selectedSite.galleryImages && selectedSite.galleryImages.length > 1 && (
-                        <div className={styles.gallery}>
-                            {selectedSite.galleryImages.map((img, index) => (
-                                <img
-                                    key={index}
-                                    src={img}
-                                    alt={`${selectedSite.name} ${index + 1}`}
-                                    className={styles.galleryImage}
-                                    onClick={() => setSelectedSite(prev => ({ ...prev, mainImage: img }))}
-                                />
-                            ))}
+                        {selectedSite.galleryImages && selectedSite.galleryImages.length > 1 && (
+                            <div className={styles.gallery}>
+                                {selectedSite.galleryImages.map((img, index) => (
+                                    <img
+                                        key={index}
+                                        src={img}
+                                        alt={`${selectedSite.name} ${index + 1}`}
+                                        className={styles.galleryImage}
+                                        onClick={() => setSelectedSite(prev => ({ ...prev, mainImage: img }))}
+                                    />
+                                ))}
+                            </div>
+                        )}
+
+                        <h2 className={styles.title} dangerouslySetInnerHTML={{ __html: selectedSite.name }} />
+                        <div className={styles.meta}>
+                            <span className={styles.badge}>{selectedSite.category}</span>
+                            <span className={styles.date}>{selectedSite.date}</span>
                         </div>
-                    )}
-
-                    <h2 className={styles.title} dangerouslySetInnerHTML={{ __html: selectedSite.name }} />
-                    <div className={styles.meta}>
-                        <span className={styles.badge}>{selectedSite.category}</span>
-                        <span className={styles.date}>{selectedSite.date}</span>
+                        <p className={styles.description}>{selectedSite.description}</p>
                     </div>
-                    <p className={styles.description}>{selectedSite.description}</p>
                 </div>
             )}
         </div>
