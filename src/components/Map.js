@@ -163,9 +163,17 @@ export default function Map({ sites }) {
                     galleryImages
                 });
 
+                // Calculate offset for mobile to keep marker visible above popup
+                let offset = [0, 0];
+                if (window.innerWidth < 768) {
+                    // Shift map center down by 25% of screen height to make room for bottom popup
+                    offset = [0, -window.innerHeight * 0.25];
+                }
+
                 map.current.flyTo({
                     center: coordinates,
                     zoom: 8,
+                    offset: offset,
                     essential: true
                 });
             });
