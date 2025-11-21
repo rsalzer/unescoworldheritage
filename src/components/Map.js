@@ -18,9 +18,14 @@ export default function Map({ sites }) {
             style: 'https://tiles.openfreemap.org/styles/liberty',
             center: [0, 20],
             zoom: 2,
+            attributionControl: false,
         });
 
         map.current.addControl(new maplibregl.NavigationControl(), 'top-right');
+        map.current.addControl(new maplibregl.AttributionControl({
+            customAttribution: '<a href="https://whc.unesco.org/en/list/" target="_blank">UNESCO</a> | <a href="https://maplibre.org/" target="_blank">MapLibre</a>',
+            compact: true,
+        }), 'bottom-right');
 
         map.current.on('load', () => {
             // Add a new source from our GeoJSON data and
